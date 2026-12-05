@@ -6,7 +6,7 @@ ALTER TABLE `users`  ADD `workspaceSolution` ENUM('ON','OF','RE','HY') NULL DEFA
 ALTER TABLE `users` ADD `workDeputedLocation` INT NULL AFTER `workBaseLocation`;
 
 
-INSERT INTO site_meta ( 
+INSERT INTO app_meta ( 
       meta_type, 
       meta_value) 
 SELECT type, 
@@ -17,7 +17,7 @@ FROM x_table;
 
 // Degree ID migration
 SELECT distinct(academic_degree) FROM `user_academics`;
-SELECT *  FROM `site_meta` WHERE `meta_type` = 'degree' ORDER BY `id`  ASC;
+SELECT *  FROM `app_meta` WHERE `meta_type` = 'degree' ORDER BY `id`  ASC;
 
 
 UPDATE `user_academics` SET `academic_degree`=21 WHERE `academic_degree`=1;
@@ -71,7 +71,7 @@ no migration needed
 SELECT DISTINCT(user_designation), designation_name FROM `users` LEFT JOIN designations ON designations.`id` = users.`user_designation` ORDER by user_designation;
 
 UPDATE `users` 
-LEFT JOIN designations ON designations.`id` = users.`user_designation` LEFT JOIN site_meta ON site_meta.meta_value = designations.designation_name SET users.user_designation = site_meta.id
+LEFT JOIN designations ON designations.`id` = users.`user_designation` LEFT JOIN app_meta ON app_meta.meta_value = designations.designation_name SET users.user_designation = app_meta.id
 
 
 
@@ -79,7 +79,7 @@ LEFT JOIN designations ON designations.`id` = users.`user_designation` LEFT JOIN
 SELECT DISTINCT(designation_id), designation_name FROM `user_work_exp` LEFT JOIN designations ON designations.`id` = user_work_exp.`designation_id` ORDER by designation_id
 
 UPDATE `user_work_exp` 
-LEFT JOIN designations ON designations.`id` = user_work_exp.`designation_id` LEFT JOIN site_meta ON site_meta.meta_value = designations.designation_name SET user_work_exp.designation_id = site_meta.id
+LEFT JOIN designations ON designations.`id` = user_work_exp.`designation_id` LEFT JOIN app_meta ON app_meta.meta_value = designations.designation_name SET user_work_exp.designation_id = app_meta.id
 
 SELECT DISTINCT(designation_id), designation_name FROM `user_work_exp` LEFT JOIN designations ON designations.`id` = user_work_exp.`designation_id` ORDER by designation_id
 
@@ -91,41 +91,41 @@ UPDATE users SET user_employment_type = '252' WHERE users.user_employment_type =
 
 
 // companies
-SELECT DISTINCT(company_id), company_name,  site_meta.meta_value, site_meta.id FROM `user_work_exp` LEFT JOIN companies ON companies.`id` = user_work_exp.`company_id` 
- LEFT JOIN site_meta ON companies.company_name = site_meta.meta_value
+SELECT DISTINCT(company_id), company_name,  app_meta.meta_value, app_meta.id FROM `user_work_exp` LEFT JOIN companies ON companies.`id` = user_work_exp.`company_id` 
+ LEFT JOIN app_meta ON companies.company_name = app_meta.meta_value
 ORDER by company_id
 
 
 
 UPDATE `user_work_exp` 
-LEFT JOIN companies ON companies.`id` = user_work_exp.`company_id` LEFT JOIN site_meta ON site_meta.meta_value = companies.company_name SET user_work_exp.company_id = site_meta.id
+LEFT JOIN companies ON companies.`id` = user_work_exp.`company_id` LEFT JOIN app_meta ON app_meta.meta_value = companies.company_name SET user_work_exp.company_id = app_meta.id
 
 
 // INSTITUTE
-SELECT DISTINCT(academic_institute), institute_name,  site_meta.meta_value, site_meta.id FROM `user_academics` LEFT JOIN academic_institute ON academic_institute.`id` = user_academics.`academic_institute` 
- LEFT JOIN site_meta ON academic_institute.institute_name = site_meta.meta_value
+SELECT DISTINCT(academic_institute), institute_name,  app_meta.meta_value, app_meta.id FROM `user_academics` LEFT JOIN academic_institute ON academic_institute.`id` = user_academics.`academic_institute` 
+ LEFT JOIN app_meta ON academic_institute.institute_name = app_meta.meta_value
 ORDER by user_academics.academic_institute
 
 
 UPDATE `user_academics` 
-LEFT JOIN academic_institute ON academic_institute.`id` = user_academics.`academic_institute` LEFT JOIN site_meta ON site_meta.meta_value = academic_institute.institute_name SET user_academics.academic_institute = site_meta.id
+LEFT JOIN academic_institute ON academic_institute.`id` = user_academics.`academic_institute` LEFT JOIN app_meta ON app_meta.meta_value = academic_institute.institute_name SET user_academics.academic_institute = app_meta.id
 
 // Specialization
 
-SELECT DISTINCT(academic_specialization), specialization_name,  site_meta.meta_value, site_meta.id FROM `user_academics` LEFT JOIN academic_specialization ON academic_specialization.`id` = user_academics.`academic_specialization` 
- LEFT JOIN site_meta ON academic_specialization.specialization_name = site_meta.meta_value
+SELECT DISTINCT(academic_specialization), specialization_name,  app_meta.meta_value, app_meta.id FROM `user_academics` LEFT JOIN academic_specialization ON academic_specialization.`id` = user_academics.`academic_specialization` 
+ LEFT JOIN app_meta ON academic_specialization.specialization_name = app_meta.meta_value
 ORDER by user_academics.academic_specialization
 
 
 UPDATE `user_academics` 
-LEFT JOIN academic_specialization ON academic_specialization.`id` = user_academics.`academic_specialization` LEFT JOIN site_meta ON site_meta.meta_value = academic_specialization.specialization_name SET user_academics.academic_specialization = site_meta.id
+LEFT JOIN academic_specialization ON academic_specialization.`id` = user_academics.`academic_specialization` LEFT JOIN app_meta ON app_meta.meta_value = academic_specialization.specialization_name SET user_academics.academic_specialization = app_meta.id
 
 
 
 
 UPDATE `leave_applications` SET leave_reason_id = '523', leave_reason = NULL WHERE `leave_reason` LIKE '%sick%'
 
-SELECT t1.id as orginal_id, t3.meta_value, t1.leave_reason as original_leave_reason, t2.id as legacyid, t2.leave_reason from leave_applications as t1 INNER JOIN leave_applications_legacy as t2 on t1.id = t2.id LEFT JOIN site_meta as t3 on t3.id = t1.leave_reason_id
+SELECT t1.id as orginal_id, t3.meta_value, t1.leave_reason as original_leave_reason, t2.id as legacyid, t2.leave_reason from leave_applications as t1 INNER JOIN leave_applications_legacy as t2 on t1.id = t2.id LEFT JOIN app_meta as t3 on t3.id = t1.leave_reason_id
 order by t1.id DESC LIMIT 0, 3000
 
 UPDATE leave_applications as t1 
@@ -260,14 +260,14 @@ WHERE `supervisor_approver_id` = `director_approver_id` AND leave_status = 'A';
 
 SELECT id, leave_status, supervisor_approver_status, director_approver_status FROM `leave_applications` WHERE supervisor_approver_status = 'A' AND director_approver_status = 'R'
 
-SELECT * FROM `site_meta` WHERE `meta_type` = 'designation' AND id NOT IN((SELECT DISTINCT(`user_designation`) FROM `user_meta` WHERE 1))
+SELECT * FROM `app_meta` WHERE `meta_type` = 'designation' AND id NOT IN((SELECT DISTINCT(`user_designation`) FROM `user_meta` WHERE 1))
 
 
-SELECT *  FROM `site_meta` WHERE `meta_type` = 'specialization' AND `id` IN (SELECT DISTINCT(`academic_specialization`) FROM `user_academics`)
+SELECT *  FROM `app_meta` WHERE `meta_type` = 'specialization' AND `id` IN (SELECT DISTINCT(`academic_specialization`) FROM `user_academics`)
 
-SELECT *  FROM `site_meta` WHERE `meta_type` = 'specialization' AND `id` NOT IN (SELECT DISTINCT(`academic_specialization`) FROM `user_academics`)
+SELECT *  FROM `app_meta` WHERE `meta_type` = 'specialization' AND `id` NOT IN (SELECT DISTINCT(`academic_specialization`) FROM `user_academics`)
 
-SELECT *  FROM `site_meta` WHERE `meta_type` = 'institute' AND `id` IN (SELECT DISTINCT(`academic_institute`) FROM `user_academics`)
+SELECT *  FROM `app_meta` WHERE `meta_type` = 'institute' AND `id` IN (SELECT DISTINCT(`academic_institute`) FROM `user_academics`)
 
 
 

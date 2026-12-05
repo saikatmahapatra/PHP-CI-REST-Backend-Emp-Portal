@@ -352,12 +352,12 @@ class Cms extends App_Controller
 
     function getSiteMeta_get()
     {
-        $site_meta = $this->get('selectedMetaType') ? $this->get('selectedMetaType') : null;
+        $app_meta = $this->get('selectedMetaType') ? $this->get('selectedMetaType') : null;
         $perPage = isset($_GET['perPage']) ? $_GET['perPage'] : 30; // rows per page
         $currentPageIndex = isset($_GET['page']) ? $_GET['page'] : 0; // page number array index
         $offset = $currentPageIndex * $perPage;
-        $totalRecords = $this->cms_model->get_sitemeta(NULL, NULL, NULL, $site_meta);
-        $result_array = $this->cms_model->get_sitemeta(NULL, $perPage, $offset, $site_meta);
+        $totalRecords = $this->cms_model->get_sitemeta(NULL, NULL, NULL, $app_meta);
+        $result_array = $this->cms_model->get_sitemeta(NULL, $perPage, $offset, $app_meta);
         if (isset($result_array)) {
             if (sizeof($result_array['data_rows']) > 0) {
                 $result_array['num_rows'] = $totalRecords['num_rows'];
@@ -392,7 +392,7 @@ class Cms extends App_Controller
             );
 
             //print_r($postdata); die();
-            $res = $this->cms_model->insert($postdata, 'site_meta');
+            $res = $this->cms_model->insert($postdata, 'app_meta');
             if ($res) {
                 $this->responseData['status'] = 'success';
                 $this->responseData['message'] = 'Meta added successfully.';

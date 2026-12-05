@@ -61,7 +61,7 @@ class App_Controller extends REST_Controller
         //print_r($postdata); die();
         $countOfRecords = $this->app_model->checkIfExists($metaType, trim($metaValue));
         if ($countOfRecords == 0) {
-            $insert_id = $this->app_model->insert($postdata, 'site_meta');
+            $insert_id = $this->app_model->insert($postdata, 'app_meta');
             return $insert_id;
         } else {
             return 'exists';
@@ -77,7 +77,7 @@ class App_Controller extends REST_Controller
         );
         $where = array('id', $id);
         //print_r($postdata); die();
-        $insert_id = $this->app_model->update($postdata, $where, 'site_meta');
+        $insert_id = $this->app_model->update($postdata, $where, 'app_meta');
         return $insert_id;
     }
 

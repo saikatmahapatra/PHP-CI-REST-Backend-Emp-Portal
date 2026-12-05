@@ -134,11 +134,11 @@ class User_model extends CI_Model {
         }
         $this->db->join('user_meta t8', 't1.id = t8.user_id', 'left');
         $this->db->join('srbac_roles t2', 't1.user_role=t2.id', 'left');
-        $this->db->join('site_meta t3', 't8.user_department=t3.id', 'left');
-        $this->db->join('site_meta t4', 't8.user_designation=t4.id', 'left');
-        $this->db->join('site_meta t5', 't8.user_employment_type=t5.id', 'left');
-        $this->db->join('site_meta t6', 't8.user_work_base_location_id = t6.id', 'left');
-        $this->db->join('site_meta t7', 't8.user_workspace_solution_type = t7.id', 'left');
+        $this->db->join('app_meta t3', 't8.user_department=t3.id', 'left');
+        $this->db->join('app_meta t4', 't8.user_designation=t4.id', 'left');
+        $this->db->join('app_meta t5', 't8.user_employment_type=t5.id', 'left');
+        $this->db->join('app_meta t6', 't8.user_work_base_location_id = t6.id', 'left');
+        $this->db->join('app_meta t7', 't8.user_workspace_solution_type = t7.id', 'left');
         if ($pagination == true && $limit) {
             $this->db->limit($limit, $offset);
         }
@@ -268,8 +268,8 @@ class User_model extends CI_Model {
         if(isset($address_type)){
             $this->db->where(array('t1.address_type' => $address_type));
         }  
-        $this->db->join('site_meta as t2', 't1.state = t2.id', 'left');
-        $this->db->join('site_meta as city', 't1.city = city.id', 'left');   
+        $this->db->join('app_meta as t2', 't1.state = t2.id', 'left');
+        $this->db->join('app_meta as city', 't1.city = city.id', 'left');   
         $query = $this->db->get('user_addresses as t1');
         //echo $this->db->last_query();
         $result = $query->result_array();        
@@ -288,10 +288,10 @@ class User_model extends CI_Model {
         if(isset($user_id)){
             $this->db->where(array('t1.user_id' => $user_id));
         }
-		//$this->db->join('site_meta t2', 't1.academic_qualification=t2.id', 'left');
-		$this->db->join('site_meta t3', 't1.academic_specialization=t3.id', 'left');
-		$this->db->join('site_meta t4', 't1.academic_institute=t4.id', 'left');	
-		$this->db->join('site_meta t5', 't1.academic_degree=t5.id', 'left');	
+		//$this->db->join('app_meta t2', 't1.academic_qualification=t2.id', 'left');
+		$this->db->join('app_meta t3', 't1.academic_specialization=t3.id', 'left');
+		$this->db->join('app_meta t4', 't1.academic_institute=t4.id', 'left');	
+		$this->db->join('app_meta t5', 't1.academic_degree=t5.id', 'left');	
 		$this->db->order_by('t1.academic_to_year','desc');
         $query = $this->db->get('user_academics as t1');
         //echo $this->db->last_query();
@@ -349,9 +349,9 @@ class User_model extends CI_Model {
         if(isset($user_id)){
             $this->db->where(array('t1.user_id' => $user_id));
         }
-		$this->db->join('site_meta t2', 't1.company_id=t2.id', 'left');
-		$this->db->join('site_meta t3', 't1.designation_id=t3.id', 'left');
-        $this->db->join('site_meta t4', 't1.job_location_id=t4.id', 'left');
+		$this->db->join('app_meta t2', 't1.company_id=t2.id', 'left');
+		$this->db->join('app_meta t3', 't1.designation_id=t3.id', 'left');
+        $this->db->join('app_meta t4', 't1.job_location_id=t4.id', 'left');
 		$this->db->order_by('t1.to_date','desc');
         $query = $this->db->get('user_work_exp as t1');
         //echo $this->db->last_query();
@@ -367,7 +367,7 @@ class User_model extends CI_Model {
         if(isset($user_id)){
             $this->db->where(array('t1.user_id' => $user_id));
         }
-		$this->db->join('site_meta t2', 't1.bank_id=t2.id', 'left');
+		$this->db->join('app_meta t2', 't1.bank_id=t2.id', 'left');
         $query = $this->db->get('user_bank_account as t1');
         //echo $this->db->last_query();
         $result = $query->result_array();        
@@ -486,7 +486,7 @@ class User_model extends CI_Model {
         if(isset($user_id)){
             $this->db->where(array('t1.user_id' => $user_id));
         }  
-        $this->db->join('site_meta as t2', 't1.relationship_with_contact=t2.id', 'left');  
+        $this->db->join('app_meta as t2', 't1.relationship_with_contact=t2.id', 'left');  
         $query = $this->db->get('user_emergency_contacts as t1');
         //echo $this->db->last_query();
         $result = $query->result_array();        
@@ -559,7 +559,7 @@ class User_model extends CI_Model {
             )");
 
         $this->db->join('user_meta t8', 't8.user_id=t1.id', 'left');
-        $this->db->join('site_meta t2', 't8.user_designation=t2.id', 'left');
+        $this->db->join('app_meta t2', 't8.user_designation=t2.id', 'left');
         //for server side pagination
         if ($paginate == true && $perPage != 0) {
             $this->db->limit($perPage, $offset);
@@ -587,7 +587,7 @@ class User_model extends CI_Model {
         $this->db->where('t2.user_status','Y');
         $this->db->join('users t2', 't1.user_id = t2.id', 'left');
         $this->db->join('user_meta t8', 't8.user_id=t2.id', 'left');
-        $this->db->join('site_meta t3', 't8.user_designation=t3.id', 'left');
+        $this->db->join('app_meta t3', 't8.user_designation=t3.id', 'left');
         if ($limit) {
             $this->db->limit($limit, $offset);
         }

@@ -11,7 +11,7 @@ class Settings_model extends CI_Model {
 
     function insert($postdata, $table = NULL) {
         if ($table == NULL) {
-            $this->db->insert('site_settings', $postdata);
+            $this->db->insert('app_settings', $postdata);
         } else {
             $this->db->insert($table, $postdata);
         }
@@ -23,7 +23,7 @@ class Settings_model extends CI_Model {
     function update($postdata, $where_array = NULL, $table = NULL) {
         $this->db->where($where_array);
         if ($table == NULL) {
-            $result = $this->db->update('site_settings', $postdata);
+            $result = $this->db->update('app_settings', $postdata);
         } else {
             $result = $this->db->update($table, $postdata);
         }
@@ -36,10 +36,10 @@ class Settings_model extends CI_Model {
         if(isset($postdata_options)){
             foreach($postdata_options as $key=>$val){
                 //echo $key.'---'.$val;
-                $sql = "UPDATE `site_settings` SET `settings_value` = '".$val."' WHERE `settings_key` = '".$key."'";
+                $sql = "UPDATE `app_settings` SET `settings_value` = '".$val."' WHERE `settings_key` = '".$key."'";
                 $result = $this->db->query($sql);
             }
-            //$result = $this->db->update('site_settings');
+            //$result = $this->db->update('app_settings');
         }
         //echo $this->db->last_query(); die();
         
@@ -49,7 +49,7 @@ class Settings_model extends CI_Model {
     function delete($where_array = NULL, $table = NULL) {
         $this->db->where($where_array);
         if ($table == NULL) {
-            $result = $this->db->delete('site_settings');
+            $result = $this->db->delete('app_settings');
         } else {
             $result = $this->db->delete($table);
         }
@@ -63,7 +63,7 @@ class Settings_model extends CI_Model {
         if(isset($option_name_array) && sizeof($option_name_array) > 0){
             $this->db->where_in('settings_key', $option_name_array);
         }
-        $query = $this->db->get('site_settings as t1');
+        $query = $this->db->get('app_settings as t1');
         $num_rows = $query->num_rows();
         $res = $query->result_array();
         //echo $this->db->last_query(); die();

@@ -105,7 +105,7 @@ class Cms_model extends CI_Model
     function get_metaType_dropdown() {
         $result = [];
         $this->db->select('distinct(t1.meta_type) as meta_type');
-        $query = $this->db->get('site_meta as t1');
+        $query = $this->db->get('app_meta as t1');
         if ($query->num_rows()) {
             $res = $query->result();
             foreach ($res as $r) {
@@ -131,7 +131,7 @@ class Cms_model extends CI_Model
             $this->db->limit($limit, $offset);
         }
         $this->db->order_by('t1.meta_created_on');
-        $query = $this->db->get('site_meta as t1');
+        $query = $this->db->get('app_meta as t1');
         //print_r($this->db->last_query()); die();
         $num_rows = $query->num_rows();
         $result = $query->result_array();
@@ -145,7 +145,7 @@ class Cms_model extends CI_Model
         if($id) {
             $this->db->where('t1.id !=', $id);
         }
-        $query = $this->db->get('site_meta t1');
+        $query = $this->db->get('app_meta t1');
         //print_r($this->db->last_query());die();
         $num_rows = $query->num_rows();
         if($num_rows > 0 ) {
