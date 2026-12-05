@@ -45,7 +45,9 @@ class Auth extends App_Controller
         if ($validate == TRUE) {
             $login_result = $this->user_model->authenticate_user($email, $password);
             if (isset($login_result) && $login_result['status'] != 'error') {
+                $this->responseData['status'] = 'success';
                 $this->responseData['message'] = 'Login Successfull';
+                $this->responseData['statusCode'] = 'AUTH_LOGIN_SUCCESS';
                 //print_r($login_result['data']); die();
                 $credData['userId'] = $login_result['data']['id'];
                 $credData['userRoleId'] = $login_result['data']['user_role'];
@@ -55,12 +57,16 @@ class Auth extends App_Controller
                 $this->responseData['token'] = $tokenData;
                 $this->statusCode = REST_Controller::HTTP_OK;
             } else {
+                $this->responseData['status'] = 'error';
                 $this->responseData['message'] = $login_result['message'];
+                $this->responseData['statusCode'] = 'AUTH_INVALID_CREDENTIALS';
                 $this->responseData['data'] = $login_result;
                 $this->statusCode = REST_Controller::HTTP_BAD_REQUEST;
             }
         } else {
+            $this->responseData['status'] = 'error';
             $this->responseData['message'] = 'Form validation Error';
+            $this->responseData['statusCode'] = 'AUTH_FORM_VALIDATION_ERROR';
             $this->statusCode = REST_Controller::HTTP_OK;
         }
 
@@ -69,7 +75,9 @@ class Auth extends App_Controller
 
     function logout_get()
     {
+        $this->responseData['status'] = 'success';
         $this->responseData['message'] = 'Logout Successfull';
+        $this->responseData['statusCode'] = 'AUTH_LOGOUT_SUCCESS';
         $credData['userId'] = null;
         $credData['userRoleId'] = null;
         $credData['userEmail'] = null;

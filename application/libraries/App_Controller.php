@@ -15,6 +15,7 @@ class App_Controller extends REST_Controller
         $this->responseData = [];
         $this->responseData['status'] = null;
         $this->responseData['message'] = null;
+        $this->responseData['statusCode'] = null;
         $this->responseData['data'] = null;
         $this->responseData['token'] = null;
         $this->statusCode = REST_Controller::HTTP_INTERNAL_SERVER_ERROR;
@@ -29,6 +30,7 @@ class App_Controller extends REST_Controller
         $res = $this->authorization_token->validateToken();
         if ($res['status'] == FALSE) {
             $this->responseData['message'] = $res['message'];
+            $this->responseData['statusCode'] = 'AUTH_INVALID_TOKEN';
             $this->statusCode = REST_Controller::HTTP_UNAUTHORIZED;
             $this->response($this->responseData, $this->statusCode);
         }
@@ -80,6 +82,24 @@ class App_Controller extends REST_Controller
     }
 
 
+    public function response($data = NULL, $http_code = NULL, $continue = FALSE)
+    {
+        if (is_array($data) && !isset($data['statusCode'])) {
+            $data['statusCode'] = $this->buildResponseStatusCode($data);
+        }
+
+        return parent::response($data, $http_code, $continue);
+    }
+
+    private function buildResponseStatusCode($data = array())
+    {
+        $controller = isset($this->router) ? strtoupper($this->router->fetch_class()) : 'API';
+        $method = isset($this->router) ? strtoupper($this->router->fetch_method()) : 'RESPONSE';
+        $status = isset($data['status']) && $data['status'] === 'success' ? 'SUCCESS' : 'ERROR';
+
+        return $controller . '_' . $method . '_' . $status;
+    }
+
     function checkRolePermissions($checkPermissions = array())
     {
         $matchCount = 0;
@@ -103,6 +123,7 @@ class App_Controller extends REST_Controller
 
         if ($result == false) {
             $this->responseData['message'] = "You do not have permission to access ot perform this operation. You account might be blocked due to multiple attempts.";
+            $this->responseData['statusCode'] = 'AUTH_FORBIDDEN';
             $this->statusCode = REST_Controller::HTTP_UNAUTHORIZED;
             $this->response($this->responseData, $this->statusCode);
         }
