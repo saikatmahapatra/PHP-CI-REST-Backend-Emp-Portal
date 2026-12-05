@@ -123,7 +123,7 @@ class Leave_model extends CI_Model {
         $this->db->join('users t4', 't4.id = t1.hr_approver_id', 'left');
         $this->db->join('users t5', 't5.id = t1.user_id', 'left');
         $this->db->join('user_meta t8', 't8.user_id = t5.id', 'left');
-        $this->db->join('app_meta t6', 't6.id = t1.leave_reason_id', 'left');
+        $this->db->join('master_data t6', 't6.id = t1.leave_reason_id', 'left');
         if(isset($cond['applicant_user_id'])){
             $this->db->where('t1.user_id', $cond['applicant_user_id']);
         }

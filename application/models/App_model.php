@@ -36,7 +36,7 @@ class App_model extends CI_Model {
         $this->db->where('meta_status','Y');
         $this->db->where_in('meta_type', $types);
 		$this->db->order_by('meta_value');
-        $query = $this->db->get('app_meta');
+        $query = $this->db->get('master_data');
         if ($query->num_rows()) {
             $res = $query->result();
             foreach ($res as $r) {
@@ -58,7 +58,7 @@ class App_model extends CI_Model {
         $this->db->where('meta_status','Y');
         $this->db->where_in('meta_type', $types);
 		$this->db->order_by('meta_value');
-        $query = $this->db->get('app_meta');
+        $query = $this->db->get('master_data');
         if ($query->num_rows()) {
             $result = $query->result_array();
         }
@@ -77,7 +77,7 @@ class App_model extends CI_Model {
         $this->db->select('id');
         $this->db->where('meta_type', $metaType);
         $this->db->where('meta_value', $metaValue);
-        $query = $this->db->get('app_meta');
+        $query = $this->db->get('master_data');
         //echo $this->db->last_query(); die();
         return $query->num_rows();
     }

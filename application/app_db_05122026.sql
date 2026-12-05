@@ -24,10 +24,10 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Table structure for table `app_meta`
+-- Table structure for table `master_data`
 --
 
-CREATE TABLE `app_meta` (
+CREATE TABLE `master_data` (
   `id` bigint(20) NOT NULL,
   `meta_type` enum('city','state','country','employment_type','leave_type','family_relationship','asset_type','company','department','designation','degree','institute','qualification','specialization','cms_type','event_type','security_question','site_config','workspace_solution','work_location','work_zone','bank','leave_reason') NOT NULL,
   `meta_sub_type` varchar(32) DEFAULT NULL,
@@ -42,10 +42,10 @@ CREATE TABLE `app_meta` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
--- Dumping data for table `app_meta`
+-- Dumping data for table `master_data`
 --
 
-INSERT INTO `app_meta` (`id`, `meta_type`, `meta_sub_type`, `meta_key`, `meta_value`, `meta_code`, `meta_created_by`, `meta_created_on`, `meta_updated_by`, `meta_updated_on`, `meta_status`) VALUES
+INSERT INTO `master_data` (`id`, `meta_type`, `meta_sub_type`, `meta_key`, `meta_value`, `meta_code`, `meta_created_by`, `meta_created_on`, `meta_updated_by`, `meta_updated_on`, `meta_status`) VALUES
 (1, 'department', NULL, NULL, 'Coal', NULL, NULL, NULL, NULL, NULL, 'Y'),
 (2, 'department', NULL, NULL, 'Non Coal', NULL, NULL, NULL, NULL, NULL, 'Y'),
 (3, 'department', NULL, NULL, 'Minor Minerals', NULL, NULL, NULL, NULL, NULL, 'Y'),
@@ -392,10 +392,10 @@ INSERT INTO `app_meta` (`id`, `meta_type`, `meta_sub_type`, `meta_key`, `meta_va
 -- --------------------------------------------------------
 
 --
--- Table structure for table `app_settings`
+-- Table structure for table `settings`
 --
 
-CREATE TABLE `app_settings` (
+CREATE TABLE `settings` (
   `id` bigint(20) NOT NULL,
   `settings_key` varchar(255) DEFAULT NULL,
   `settings_value` text DEFAULT NULL
@@ -797,15 +797,15 @@ CREATE TABLE `user_work_exp` (
 --
 
 --
--- Indexes for table `app_meta`
+-- Indexes for table `master_data`
 --
-ALTER TABLE `app_meta`
+ALTER TABLE `master_data`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `app_settings`
+-- Indexes for table `settings`
 --
-ALTER TABLE `app_settings`
+ALTER TABLE `settings`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -923,15 +923,15 @@ ALTER TABLE `user_work_exp`
 --
 
 --
--- AUTO_INCREMENT for table `app_meta`
+-- AUTO_INCREMENT for table `master_data`
 --
-ALTER TABLE `app_meta`
+ALTER TABLE `master_data`
   MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=569;
 
 --
--- AUTO_INCREMENT for table `app_settings`
+-- AUTO_INCREMENT for table `settings`
 --
-ALTER TABLE `app_settings`
+ALTER TABLE `settings`
   MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT;
 
 --

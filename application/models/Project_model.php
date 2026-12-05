@@ -62,7 +62,7 @@ class Project_model extends CI_Model {
         if ($paginate == true && $perPage != 0) {
             $this->db->limit($perPage, $offset);
         }
-        $this->db->join('app_meta t2', 't1.project_category_id = t2.id', 'left');
+        $this->db->join('master_data t2', 't1.project_category_id = t2.id', 'left');
         $this->db->order_by('t1.id', 'desc');        
         $query = $this->db->get('projects as t1');
         $num_rows = $query->num_rows();
