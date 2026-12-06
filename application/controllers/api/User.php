@@ -99,7 +99,6 @@ class User extends App_Controller
         $validate = TRUE;
         if ($validate == TRUE) {
             $activation_token = $this->common_lib->generate_rand_id(6, FALSE);
-            $user_uid = $this->user_model->get_new_emp_id();
             $password = $this->common_lib->generate_rand_id();
             $email = strtolower($this->post('workEmail'));
             $isRegistered = $this->isEmailRegistered($email);
@@ -114,7 +113,7 @@ class User extends App_Controller
                     $designationId = $this->createNewSiteMeta('designation', trim($newVal));
                     if ($designationId == 'exists') {
                         $this->responseData['status'] = 'error';
-                        $this->responseData['message'] = '"' . $newVal.'" already exists. Please verify from the list & choose accordingly.';
+                        $this->responseData['message'] = '"' . $newVal . '" already exists. Please verify from the list & choose accordingly.';
                         $this->statusCode = REST_Controller::HTTP_BAD_REQUEST;
                         return $this->response($this->responseData, $this->statusCode);
                     }
@@ -129,11 +128,18 @@ class User extends App_Controller
                     'user_activation_key' => md5($activation_token),
                     'user_status' => 'Y',
                     'user_created_on' => date('Y-m-d H:i:s'),
-                    'user_uid' => $user_uid
                 );
                 $insert_id_pk = $this->user_model->insert($postdata);
 
-                if($insert_id_pk) {
+                if ($insert_id_pk) {
+                    // 2. Generate 8-digit number (e.g., id 1 -> 10000001)
+                    $user_uid = 10000000 + (int) $insert_id_pk;
+
+                    // 3. Save user_number back to the newly created user row
+                    // (Adjust method call if your user_model uses a custom update signature)
+                    $this->db->where('id', $insert_id_pk);
+                    $this->db->update('users', array('user_uid' => $user_uid));
+
                     $userMetaPostdata = array(
                         'user_id' => $insert_id_pk,
                         'user_gender' => $this->post('gender'),
@@ -358,7 +364,7 @@ class User extends App_Controller
                 $designationId = $this->createNewSiteMeta('designation', trim($newVal));
                 if ($designationId == 'exists') {
                     $this->responseData['status'] = 'error';
-                    $this->responseData['message'] = '"' . $newVal.'" already exists. Please verify from the list & choose accordingly.';
+                    $this->responseData['message'] = '"' . $newVal . '" already exists. Please verify from the list & choose accordingly.';
                     $this->statusCode = REST_Controller::HTTP_BAD_REQUEST;
                     return $this->response($this->responseData, $this->statusCode);
                 }
@@ -593,7 +599,7 @@ class User extends App_Controller
     {
         $this->isAuthorized();
         $userId = $this->post('entityId') ? $this->post('entityId') : $this->getUserId();
-        if($this->getUserRoleId() !== '1' && $userId !== $this->getUserId()) {
+        if ($this->getUserRoleId() !== '1' && $userId !== $this->getUserId()) {
             //$this->responseData['message'] = 'You are not authorized to view this page';
             $this->statusCode = REST_Controller::HTTP_BAD_REQUEST;
         } else {
@@ -610,12 +616,11 @@ class User extends App_Controller
                 $this->responseData['data'] = $resultArrayTask;
                 $this->responseData['dataProject'] = $resultArrayProject;
                 $this->statusCode = REST_Controller::HTTP_OK;
-            }
-            else {
+            } else {
                 $this->statusCode = REST_Controller::HTTP_BAD_REQUEST;
             }
         }
-        
+
         $this->response($this->responseData, $this->statusCode);
     }
 }

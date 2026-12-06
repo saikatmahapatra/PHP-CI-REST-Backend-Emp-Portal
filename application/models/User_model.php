@@ -319,16 +319,16 @@ class User_model extends CI_Model {
         return $result;
     }
     
-	function get_new_emp_id() {
-        $this->db->select('max(user_uid)+1 as new_emp_id');        
-        $query = $this->db->get('users as t1');
-        $result = $query->result_array();
-		if($result){
-			return str_pad($result[0]['new_emp_id'], 4, '0', STR_PAD_LEFT);		
-		}else{
-			return 0;
-		}        
-    }
+	// function get_new_emp_id() {
+    //     $this->db->select('max(user_uid)+1 as new_emp_id');        
+    //     $query = $this->db->get('users as t1');
+    //     $result = $query->result_array();
+	// 	if($result){
+	// 		return str_pad($result[0]['new_emp_id'], 4, '0', STR_PAD_LEFT);		
+	// 	}else{
+	// 		return 0;
+	// 	}        
+    // }
 
     function check_address_type_exists($user_id, $address_type) {
         $this->db->select('id');
