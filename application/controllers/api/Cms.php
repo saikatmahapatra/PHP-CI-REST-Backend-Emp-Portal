@@ -385,10 +385,10 @@ class Cms extends App_Controller
         if ($formAction === 'add' && !$metaExists) {
             $metaType  = $this->post('metaType') == '-1' ? trim($this->post('newMetaType')) : $this->post('metaType');
             $postdata = array(
-                'meta_type' => $metaType,
-                'meta_value' => trim($this->post('metaValue')),
-                'meta_status' => $this->post('metaStatus'),
-                'meta_code' => trim($this->post('metaCode')),
+                'master_type' => $metaType,
+                'master_value' => trim($this->post('metaValue')),
+                'master_status' => $this->post('metaStatus'),
+                'master_code' => trim($this->post('metaCode')),
             );
 
             //print_r($postdata); die();

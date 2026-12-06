@@ -29,23 +29,23 @@ SET time_zone = "+00:00";
 
 CREATE TABLE `master_data` (
   `id` bigint(20) NOT NULL,
-  `meta_type` enum('city','state','country','employment_type','leave_type','family_relationship','asset_type','company','department','designation','degree','institute','qualification','specialization','cms_type','event_type','security_question','site_config','workspace_solution','work_location','work_zone','bank','leave_reason') NOT NULL,
-  `meta_sub_type` varchar(32) DEFAULT NULL,
-  `meta_key` varchar(64) DEFAULT NULL,
-  `meta_value` varchar(100) DEFAULT NULL,
-  `meta_code` varchar(12) DEFAULT NULL,
-  `meta_created_by` bigint(20) DEFAULT NULL,
-  `meta_created_on` datetime DEFAULT current_timestamp(),
-  `meta_updated_by` bigint(20) DEFAULT NULL,
-  `meta_updated_on` datetime DEFAULT NULL,
-  `meta_status` enum('Y','N') DEFAULT 'Y'
+  `master_type` enum('city','state','country','employment_type','leave_type','family_relationship','asset_type','company','department','designation','degree','institute','qualification','specialization','cms_type','event_type','security_question','site_config','workspace_solution','work_location','work_zone','bank','leave_reason') NOT NULL,
+  `master_sub_type` varchar(32) DEFAULT NULL,
+  `master_key` varchar(64) DEFAULT NULL,
+  `master_value` varchar(100) DEFAULT NULL,
+  `master_code` varchar(12) DEFAULT NULL,
+  `master_created_by` bigint(20) DEFAULT NULL,
+  `master_created_on` datetime DEFAULT current_timestamp(),
+  `master_updated_by` bigint(20) DEFAULT NULL,
+  `master_updated_on` datetime DEFAULT NULL,
+  `master_status` enum('Y','N') DEFAULT 'Y'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `master_data`
 --
 
-INSERT INTO `master_data` (`id`, `meta_type`, `meta_sub_type`, `meta_key`, `meta_value`, `meta_code`, `meta_created_by`, `meta_created_on`, `meta_updated_by`, `meta_updated_on`, `meta_status`) VALUES
+INSERT INTO `master_data` (`id`, `master_type`, `master_sub_type`, `master_key`, `master_value`, `master_code`, `master_created_by`, `master_created_on`, `master_updated_by`, `master_updated_on`, `master_status`) VALUES
 (1, 'department', NULL, NULL, 'Coal', NULL, NULL, NULL, NULL, NULL, 'Y'),
 (2, 'department', NULL, NULL, 'Non Coal', NULL, NULL, NULL, NULL, NULL, 'Y'),
 (3, 'department', NULL, NULL, 'Minor Minerals', NULL, NULL, NULL, NULL, NULL, 'Y'),

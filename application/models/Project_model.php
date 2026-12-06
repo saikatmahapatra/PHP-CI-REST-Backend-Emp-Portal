@@ -55,7 +55,7 @@ class Project_model extends CI_Model {
 
     function get_rows($id = NULL, $paginate = false, $perPage = NULL, $offset = NULL) {
         $result = array();
-        $this->db->select('t1.*, t2.meta_value, t2.meta_code');
+        $this->db->select('t1.*, t2.master_value, t2.master_code');
         if ($id) {
             $this->db->where('t1.id', $id);
         }

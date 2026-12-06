@@ -15,7 +15,7 @@ class Contact extends App_Controller
 
     function formData_get()
     {
-        $this->responseData['data']['relation'] = $this->app_model->get_meta_dropdown(array('family_relationship'));
+        $this->responseData['data']['relation'] = $this->app_model->get_master_data_dropdown(array('family_relationship'));
         $this->statusCode = REST_Controller::HTTP_OK;
         $this->response($this->responseData, $this->statusCode);
     }

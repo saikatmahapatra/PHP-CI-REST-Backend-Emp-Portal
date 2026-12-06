@@ -16,10 +16,10 @@ class Academic extends App_Controller
     function formData_get()
     {
         
-        $this->responseData['data']['qualification'] = $this->app_model->get_meta_dropdown(array('qualification'));
-        $this->responseData['data']['degree'] = $this->app_model->get_meta_dropdown(array('degree'));
-        $this->responseData['data']['inst'] = $this->app_model->get_meta_dropdown(array('institute'));
-        $this->responseData['data']['specialization'] = $this->app_model->get_meta_dropdown(array('specialization'));
+        $this->responseData['data']['qualification'] = $this->app_model->get_master_data_dropdown(array('qualification'));
+        $this->responseData['data']['degree'] = $this->app_model->get_master_data_dropdown(array('degree'));
+        $this->responseData['data']['inst'] = $this->app_model->get_master_data_dropdown(array('institute'));
+        $this->responseData['data']['specialization'] = $this->app_model->get_master_data_dropdown(array('specialization'));
         $this->statusCode = REST_Controller::HTTP_OK;
         $this->response($this->responseData, $this->statusCode);
     }

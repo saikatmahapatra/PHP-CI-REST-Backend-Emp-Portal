@@ -30,34 +30,34 @@ class App_model extends CI_Model {
         return $result;
     }
 
-    function get_meta_dropdown($types, $requiredCode = false) {
+    function get_master_data_dropdown($masterDataTypes, $requiredCode = false) {
         $result = [];
-        $this->db->select('id, meta_value, meta_code');
-        $this->db->where('meta_status','Y');
-        $this->db->where_in('meta_type', $types);
-		$this->db->order_by('meta_value');
+        $this->db->select('id, master_value, master_code');
+        $this->db->where('master_status','Y');
+        $this->db->where_in('master_type', $masterDataTypes);
+		$this->db->order_by('master_value');
         $query = $this->db->get('master_data');
         if ($query->num_rows()) {
             $res = $query->result();
             foreach ($res as $r) {
                 if($requiredCode) {
-                    $a['id'] = $r->id.'-'.$r->meta_code;
+                    $a['id'] = $r->id.'-'.$r->master_code;
                 } else {
                     $a['id'] = $r->id;
                 }
-                $a['name'] = $r->meta_value;
+                $a['name'] = $r->master_value;
                 array_push($result, $a);
             }
         }
         return $result;
     }
 
-    function get_meta($types) {
+    function get_master_data($masterDataTypes) {
         $result = [];
-        $this->db->select('id, meta_value');
-        $this->db->where('meta_status','Y');
-        $this->db->where_in('meta_type', $types);
-		$this->db->order_by('meta_value');
+        $this->db->select('id, master_value');
+        $this->db->where('master_status','Y');
+        $this->db->where_in('master_type', $masterDataTypes);
+		$this->db->order_by('master_value');
         $query = $this->db->get('master_data');
         if ($query->num_rows()) {
             $result = $query->result_array();
@@ -75,8 +75,8 @@ class App_model extends CI_Model {
 
     function checkIfExists($metaType, $metaValue) {
         $this->db->select('id');
-        $this->db->where('meta_type', $metaType);
-        $this->db->where('meta_value', $metaValue);
+        $this->db->where('master_type', $metaType);
+        $this->db->where('master_value', $metaValue);
         $query = $this->db->get('master_data');
         //echo $this->db->last_query(); die();
         return $query->num_rows();

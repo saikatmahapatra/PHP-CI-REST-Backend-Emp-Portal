@@ -138,7 +138,7 @@ class Project extends App_Controller
 
     function formData_get() {
         $this->isAuthorized();
-        $this->responseData['data']['projectType']= $this->app_model->get_meta_dropdown(array('project_type'), true);
+        $this->responseData['data']['projectType']= $this->app_model->get_master_data_dropdown(array('project_type'), true);
         $this->statusCode = REST_Controller::HTTP_OK;
         $this->response($this->responseData, $this->statusCode);
     }

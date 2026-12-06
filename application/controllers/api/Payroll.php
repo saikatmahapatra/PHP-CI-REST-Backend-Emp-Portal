@@ -17,7 +17,7 @@ class Payroll extends App_Controller
     function formData_get()
     {
         $this->responseData['data']['govtIDs'] = $this->user_model->get_user_national_identifiers($this->getUserId());
-        $this->responseData['data']['banks'] = $this->app_model->get_meta_dropdown(array('bank'));
+        $this->responseData['data']['banks'] = $this->app_model->get_master_data_dropdown(array('bank'));
         $this->statusCode = REST_Controller::HTTP_OK;
         $this->response($this->responseData, $this->statusCode);
     }

@@ -54,9 +54,9 @@ class App_Controller extends REST_Controller
     function createNewSiteMeta($metaType, $metaValue)
     {
         $postdata = array(
-            'meta_type' => $metaType,
-            'meta_value' => trim($metaValue),
-            'meta_created_by' => $this->getUserId()
+            'master_type' => $metaType,
+            'master_value' => trim($metaValue),
+            'master_created_by' => $this->getUserId()
         );
         //print_r($postdata); die();
         $countOfRecords = $this->app_model->checkIfExists($metaType, trim($metaValue));
@@ -71,9 +71,9 @@ class App_Controller extends REST_Controller
     function updateSiteMeta($id, $metaValue)
     {
         $postdata = array(
-            'meta_value' => trim($metaValue),
-            'meta_updated_by' => $this->getUserId(),
-            'meta_updated_on' => date('Y-m-d H:i:s')
+            'master_value' => trim($metaValue),
+            'master_updated_by' => $this->getUserId(),
+            'master_updated_on' => date('Y-m-d H:i:s')
         );
         $where = array('id', $id);
         //print_r($postdata); die();

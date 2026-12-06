@@ -74,13 +74,13 @@ class User_model extends CI_Model {
             t8.user_pan_no,
             t8.user_uan_no,
             t2.role_name, 
-            t3.meta_value as department_name, 
-            t4.meta_value as designation_name, 
-            t5.meta_value as employment_type_name, 
+            t3.master_value as department_name, 
+            t4.master_value as designation_name, 
+            t5.master_value as employment_type_name, 
             t8.user_work_base_location_id,
-            t6.meta_value as base_work_location_name,
+            t6.master_value as base_work_location_name,
             t8.user_workspace_solution_type,
-            t7.meta_value as workspace_type_name,
+            t7.master_value as workspace_type_name,
             ');
             
         }else{
@@ -101,17 +101,17 @@ class User_model extends CI_Model {
             t1.user_uid,
             t1.user_phone,
             t8.user_phone2,
-            t4.meta_value as designation_name,
-            t5.meta_value as employment_type_name,
+            t4.master_value as designation_name,
+            t5.master_value as employment_type_name,
             t1.user_status, 
-            t3.meta_value as department_name,
+            t3.master_value as department_name,
             t2.role_name,
             t1.user_created_on,
             t1.user_login_date_time,
             t8.user_work_base_location_id,
-            t6.meta_value as base_work_location_name,
+            t6.master_value as base_work_location_name,
             t8.user_workspace_solution_type,
-            t7.meta_value as workspace_type_name'
+            t7.master_value as workspace_type_name'
         );
         }
         if($show_archived == FALSE) {
@@ -128,8 +128,8 @@ class User_model extends CI_Model {
             $this->db->where("(
                 `t1`.`user_full_name` LIKE '%".$keywords."%' OR  
                 `t1`.`user_email` LIKE '%".$keywords."%' OR 
-                `t3`.`meta_value` LIKE '%".$keywords."%' OR 
-                `t4`.`meta_value` LIKE '%".$keywords."%' 
+                `t3`.`master_value` LIKE '%".$keywords."%' OR 
+                `t4`.`master_value` LIKE '%".$keywords."%' 
                 )");
         }
         $this->db->join('user_meta t8', 't1.id = t8.user_id', 'left');
@@ -258,7 +258,7 @@ class User_model extends CI_Model {
     }
 
     function get_user_address($id = NULL, $user_id, $address_type) {
-        $this->db->select('t1.*,t2.meta_value as state_name, city.meta_value as city_name');    
+        $this->db->select('t1.*,t2.master_value as state_name, city.master_value as city_name');    
         if(isset($id)){
             $this->db->where(array('t1.id' => $id));
         }  
@@ -279,9 +279,9 @@ class User_model extends CI_Model {
 	function get_user_education($id = NULL, $user_id) {
         $this->db->select('
         t1.*,
-        t3.meta_value as specialization_name, 
-        t4.meta_value as institute_name, 
-        t5.meta_value as degree_name');    
+        t3.master_value as specialization_name, 
+        t4.master_value as institute_name, 
+        t5.master_value as degree_name');    
         if(isset($id)){
             $this->db->where(array('t1.id' => $id));
         }  
@@ -342,7 +342,7 @@ class User_model extends CI_Model {
     }
 
     function get_user_work_experience($id = NULL, $user_id) {
-        $this->db->select('t1.*, t2.meta_value as company_name,t3.meta_value as designation_name, t4.meta_value as job_location_name');    
+        $this->db->select('t1.*, t2.master_value as company_name,t3.master_value as designation_name, t4.master_value as job_location_name');    
         if(isset($id)){
             $this->db->where(array('t1.id' => $id));
         }  
@@ -360,7 +360,7 @@ class User_model extends CI_Model {
     }
 
     function get_user_bank_account_details($id = NULL, $user_id) {
-        $this->db->select('t1.*, t2.meta_value as bank_name');    
+        $this->db->select('t1.*, t2.master_value as bank_name');    
         if(isset($id)){
             $this->db->where(array('t1.id' => $id));
         }  
@@ -479,7 +479,7 @@ class User_model extends CI_Model {
     }
 
     function get_user_emergency_contacts($id = NULL, $user_id) {
-        $this->db->select('t1.*,t2.meta_value as relationship');    
+        $this->db->select('t1.*,t2.master_value as relationship');    
         if(isset($id)){
             $this->db->where(array('t1.id' => $id));
         }  
@@ -548,14 +548,14 @@ class User_model extends CI_Model {
         t1.id,
         t1.user_full_name,
         t1.user_email,
-        t2.meta_value as designation_name
+        t2.master_value as designation_name
         ');
 
         $this->db->where('t1.user_type','U');
         $this->db->where('t1.user_status', 'Y');
 
         $this->db->where("(
-            `t1`.`user_full_name` LIKE '%".$keywords."%' OR `t1`.`user_email` LIKE '%".$keywords."%' OR  `t2`.`meta_value` LIKE '%".$keywords."%' 
+            `t1`.`user_full_name` LIKE '%".$keywords."%' OR `t1`.`user_email` LIKE '%".$keywords."%' OR  `t2`.`master_value` LIKE '%".$keywords."%' 
             )");
 
         $this->db->join('user_meta t8', 't8.user_id=t1.id', 'left');
@@ -576,7 +576,7 @@ class User_model extends CI_Model {
         t1.user_id,
         t2.user_full_name,
         t2.user_uid,
-        t3.meta_value as designation_name,
+        t3.master_value as designation_name,
         t2.user_email,
         t2.user_phone
         ');

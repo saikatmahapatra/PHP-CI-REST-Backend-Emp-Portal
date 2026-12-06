@@ -104,13 +104,13 @@ class Cms_model extends CI_Model
 
     function get_metaType_dropdown() {
         $result = [];
-        $this->db->select('distinct(t1.meta_type) as meta_type');
+        $this->db->select('distinct(t1.master_type) as master_type');
         $query = $this->db->get('master_data as t1');
         if ($query->num_rows()) {
             $res = $query->result();
             foreach ($res as $r) {
-                $a['id'] = $r->meta_type;
-                $a['name'] = $r->meta_type;
+                $a['id'] = $r->master_type;
+                $a['name'] = $r->master_type;
                 array_push($result, $a);
             }
         }
@@ -125,12 +125,12 @@ class Cms_model extends CI_Model
             $this->db->where('t1.id', $id);
         }
         if($metaType) {
-            $this->db->where('t1.meta_type', $metaType);
+            $this->db->where('t1.master_type', $metaType);
         }
         if ($limit) {
             $this->db->limit($limit, $offset);
         }
-        $this->db->order_by('t1.meta_created_on');
+        $this->db->order_by('t1.master_created_on');
         $query = $this->db->get('master_data as t1');
         //print_r($this->db->last_query()); die();
         $num_rows = $query->num_rows();
@@ -140,8 +140,8 @@ class Cms_model extends CI_Model
 
     function metaExists($type, $val, $id=null) {
         $this->db->select('t1.id');
-        $this->db->where('t1.meta_type', $type);
-        $this->db->where('t1.meta_value', $val);
+        $this->db->where('t1.master_type', $type);
+        $this->db->where('t1.master_value', $val);
         if($id) {
             $this->db->where('t1.id !=', $id);
         }

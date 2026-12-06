@@ -70,14 +70,14 @@ class User extends App_Controller
     function userFormData_get()
     {
         $this->isAuthorized();
-        $this->responseData['data']['designations'] = $this->app_model->get_meta_dropdown(array('designation'));
-        $this->responseData['data']['departments'] = $this->app_model->get_meta_dropdown(array('department'));
-        $this->responseData['data']['employmentTypes'] = $this->app_model->get_meta_dropdown(array('employment_type'));
-        $this->responseData['data']['states'] = $this->app_model->get_meta_dropdown(array('state'));
-        $this->responseData['data']['cities'] = $this->app_model->get_meta_dropdown(array('city'));
-        $this->responseData['data']['workspace_solution'] = $this->app_model->get_meta_dropdown(array('workspace_solution'));
-        $this->responseData['data']['work_location'] = $this->app_model->get_meta_dropdown(array('work_location'));
-        //$this->responseData['data']['work_zone'] = $this->app_model->get_meta_dropdown(array('work_zone'));
+        $this->responseData['data']['designations'] = $this->app_model->get_master_data_dropdown(array('designation'));
+        $this->responseData['data']['departments'] = $this->app_model->get_master_data_dropdown(array('department'));
+        $this->responseData['data']['employmentTypes'] = $this->app_model->get_master_data_dropdown(array('employment_type'));
+        $this->responseData['data']['states'] = $this->app_model->get_master_data_dropdown(array('state'));
+        $this->responseData['data']['cities'] = $this->app_model->get_master_data_dropdown(array('city'));
+        $this->responseData['data']['workspace_solution'] = $this->app_model->get_master_data_dropdown(array('workspace_solution'));
+        $this->responseData['data']['work_location'] = $this->app_model->get_master_data_dropdown(array('work_location'));
+        //$this->responseData['data']['work_zone'] = $this->app_model->get_master_data_dropdown(array('work_zone'));
         $this->statusCode = REST_Controller::HTTP_OK;
         $this->response($this->responseData, $this->statusCode);
     }

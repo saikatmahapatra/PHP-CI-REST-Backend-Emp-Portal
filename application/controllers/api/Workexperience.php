@@ -16,9 +16,9 @@ class Workexperience extends App_Controller
     function formData_get()
     {
 
-        $this->responseData['data']['employer'] = $this->app_model->get_meta_dropdown(array('company'));
-        $this->responseData['data']['designation'] = $this->app_model->get_meta_dropdown(array('designation'));
-        $this->responseData['data']['jobLocation'] = $this->app_model->get_meta_dropdown(array('city'));
+        $this->responseData['data']['employer'] = $this->app_model->get_master_data_dropdown(array('company'));
+        $this->responseData['data']['designation'] = $this->app_model->get_master_data_dropdown(array('designation'));
+        $this->responseData['data']['jobLocation'] = $this->app_model->get_master_data_dropdown(array('city'));
         $this->statusCode = REST_Controller::HTTP_OK;
         $this->response($this->responseData, $this->statusCode);
     }

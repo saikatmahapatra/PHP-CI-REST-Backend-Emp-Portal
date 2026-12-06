@@ -109,7 +109,7 @@ class Leave_model extends CI_Model {
         t8.user_email2,
         t5.user_phone,
         t8.user_phone2,
-        t6.meta_value as leave_reason_text
+        t6.master_value as leave_reason_text
         ');        
         if ($id) {
             $this->db->where('t1.id', $id);

@@ -464,7 +464,7 @@ class Leave extends App_Controller
         $this->data['approvers'] = $this->user_model->get_user_approvers($this->getUserId());
         $leave_balance_res = $this->leave_model->get_leave_balance($this->getUserId());
         $this->data['leave_balance'] = $leave_balance_res['data_rows'];
-        $this->data['leaveReasonList'] = $this->app_model->get_meta_dropdown(array('leave_reason'));
+        $this->data['leaveReasonList'] = $this->app_model->get_master_data_dropdown(array('leave_reason'));
         $this->responseData['data'] = array('approvers' => $this->data['approvers'], 'leave_balance' => $this->data['leave_balance'], 'leaveReasonList' => $this->data['leaveReasonList'] );
         $this->statusCode = REST_Controller::HTTP_OK;
         $this->response($this->responseData, $this->statusCode);
