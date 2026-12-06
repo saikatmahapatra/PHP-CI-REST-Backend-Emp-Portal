@@ -42,6 +42,18 @@ class Common_lib
         return $str;
     }
 
+    function generate_10_digit_uid($id) {
+        $prod = bcmul((string) $id, '3874204891', 0);
+        $rem  = bcmod($prod, '9000000000');
+        return bcadd('1000000000', $rem, 0);
+    }
+
+    function generate_8_digit_uid($id) {
+        $prod = bcmul((string) $id, '38742049', 0);
+        $rem  = bcmod($prod, '90000000');
+        return bcadd('10000000', $rem, 0);
+    }
+
     /*Convert input date to mysql date*/
     function convert_to_mysql($date)
     {
