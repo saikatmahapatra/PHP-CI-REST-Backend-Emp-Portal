@@ -350,9 +350,9 @@ class Cms extends App_Controller
         $this->response($this->responseData, $this->statusCode);
     }
 
-    function getSiteMeta_get()
+    function getMasterData_get()
     {
-        $master_data = $this->get('selectedMetaType') ? $this->get('selectedMetaType') : null;
+        $master_data = $this->get('selectedMasterType') ? $this->get('selectedMasterType') : null;
         $perPage = isset($_GET['perPage']) ? $_GET['perPage'] : 30; // rows per page
         $currentPageIndex = isset($_GET['page']) ? $_GET['page'] : 0; // page number array index
         $offset = $currentPageIndex * $perPage;
@@ -374,34 +374,34 @@ class Cms extends App_Controller
         $this->response($this->responseData, $this->statusCode);
     }
 
-    function addSiteMeta_post()
+    function addMasterData_post()
     {
         $this->checkRolePermissions(array(
             'adminAccess',
         ));
         $formAction = $this->post('action');
 
-        $metaExists = $this->cms_model->metaExists($this->post('metaType'), $this->post('metaValue'), NULL);
-        if ($formAction === 'add' && !$metaExists) {
-            $metaType  = $this->post('metaType') == '-1' ? trim($this->post('newMetaType')) : $this->post('metaType');
+        $masterDataExists = $this->cms_model->metaExists($this->post('masterType'), $this->post('masterValue'), NULL);
+        if ($formAction === 'add' && !$masterDataExists) {
+            $metaType  = $this->post('masterType') == '-1' ? trim($this->post('newMasterType')) : $this->post('masterType');
             $postdata = array(
                 'master_type' => $metaType,
-                'master_value' => trim($this->post('metaValue')),
-                'master_status' => $this->post('metaStatus'),
-                'master_code' => trim($this->post('metaCode')),
+                'master_value' => trim($this->post('masterValue')),
+                'master_status' => $this->post('masterStatus'),
+                'master_code' => trim($this->post('masterCode')),
             );
 
             //print_r($postdata); die();
             $res = $this->cms_model->insert($postdata, 'master_data');
             if ($res) {
                 $this->responseData['status'] = 'success';
-                $this->responseData['message'] = 'Meta added successfully.';
+                $this->responseData['message'] = 'Master data added successfully.';
                 $this->statusCode = REST_Controller::HTTP_CREATED;
             } else {
                 $this->statusCode = REST_Controller::HTTP_BAD_REQUEST;
             }
         } else {
-            $this->responseData['message'] = 'Already exists';
+            $this->responseData['message'] = 'Master data already exists';
             $this->statusCode = REST_Controller::HTTP_BAD_REQUEST;
         }
 
