@@ -133,12 +133,13 @@ class User extends App_Controller
 
                 if ($insert_id_pk) {
                     // 2. Generate 8-digit number
-                    $user_uid = $this->common_lib->generate_8_digit_uid($insert_id_pk);
+                    $user_code = 10000000 + (int) $insert_id_pk;
+                    $user_account_id = $this->common_lib->generate_8_digit_uid($insert_id_pk);
 
                     // 3. Save user_number back to the newly created user row
                     // (Adjust method call if your user_model uses a custom update signature)
                     $this->db->where('id', $insert_id_pk);
-                    $this->db->update('users', array('user_uid' => $user_uid));
+                    $this->db->update('users', array('user_code' => $user_code, 'user_account_id' => $user_account_id));
 
                     $userMetaPostdata = array(
                         'user_id' => $insert_id_pk,
@@ -162,7 +163,8 @@ class User extends App_Controller
                     $message .= '<p>Welcome to United Exploration India Pvt Ltd. Your employee portal account has been created successfully. Please find login information given below.</p>';
                     $message .= '<table rules="all" style="border-color: #666;" cellpadding="10" border="1">';
                     $message .= "<tr><td><strong>Name:</strong> </td><td>" . ucwords(strtolower($this->post('firstName'))) . " " . ucwords(strtolower($this->post('lastName'))) . "</td></tr>";
-                    $message .= "<tr><td><strong>Employee ID:</strong> </td><td>" . $user_uid . "</td></tr>";
+                    $message .= "<tr><td><strong>Employee ID:</strong> </td><td>" . $user_code . "</td></tr>";
+                    $message .= "<tr><td><strong>Account ID:</strong> </td><td>" . $user_account_id . "</td></tr>";
                     $message .= "<tr><td><strong>Login URL:</strong> </td><td>http://portal.ueipl.co.in</td></tr>";
                     $message .= "<tr><td><strong>Username/Email:</strong> </td><td>" . $email . "</td></tr>";
                     $message .= "<tr><td><strong>Password:</strong> </td><td>" . $password . "</td></tr>";
@@ -175,14 +177,14 @@ class User extends App_Controller
                     $message .= '<table rules="all" style="border-color: #666;" cellpadding="10" border="1">';
                     $message .= "<tr><td><strong>First Name:</strong> </td><td>" . ucwords(strtolower($this->post('firstName'))) . "</td></tr>";
                     $message .= "<tr><td><strong>Last Name:</strong> </td><td>" . ucwords(strtolower($this->post('lastName'))) . "</td></tr>";
-                    $message .= "<tr><td><strong>Employee ID:</strong> </td><td>" . $user_uid . "</td></tr>";
+                    $message .= "<tr><td><strong>Employee ID:</strong> </td><td>" . $user_account_id . "</td></tr>";
                     $message .= "<tr><td><strong>Registered Email:</strong> </td><td>" . $email . "</td></tr>";
                     $message .= "<tr><td><strong>DOJ:</strong> </td><td>" . $this->post('dateOfJoining') . "</td></tr>";
                     $message .= "</table>";
                     $this->common_lib->sendEmail($this->config->item('app_admin_email'), "Employee Portal Account Created", $message);
 
                     $this->responseData['status'] = 'success';
-                    $this->responseData['message'] = 'Employee Portal account created successfully. System generated Emp ID is <span class="font-weight-bold h5">' . $user_uid . '</span>. Account activation link has been sent to <span class="font-weight-bold">' . $email . '</span>. Employee need to  activate employee portal account before first time login.';
+                    $this->responseData['message'] = 'Employee Portal account created successfully. System generated Emp ID is <span class="font-weight-bold h5">' . $user_account_id . '</span>. Account activation link has been sent to <span class="font-weight-bold">' . $email . '</span>. Employee need to  activate employee portal account before first time login.';
                     $this->statusCode = REST_Controller::HTTP_CREATED;
                 } else {
                     $this->statusCode = REST_Controller::HTTP_BAD_REQUEST;

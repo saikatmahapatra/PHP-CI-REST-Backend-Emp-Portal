@@ -69,7 +69,7 @@ class User_model extends CI_Model {
             t8.user_doj,
             t8.user_employment_type,
             t8.user_dor,
-            t1.user_uid,
+            t1.user_account_id,
             t8.user_phone2,
             t8.user_pan_no,
             t8.user_uan_no,
@@ -98,7 +98,7 @@ class User_model extends CI_Model {
             t8.user_dob,
             t8.user_blood_group,
             t8.user_doj,
-            t1.user_uid,
+            t1.user_account_id,
             t1.user_phone,
             t8.user_phone2,
             t4.master_value as designation_name,
@@ -320,7 +320,7 @@ class User_model extends CI_Model {
     }
     
 	// function get_new_emp_id() {
-    //     $this->db->select('max(user_uid)+1 as new_emp_id');        
+    //     $this->db->select('max(user_account_id)+1 as new_emp_id');        
     //     $query = $this->db->get('users as t1');
     //     $result = $query->result_array();
 	// 	if($result){
@@ -575,7 +575,7 @@ class User_model extends CI_Model {
         $this->db->select('
         t1.user_id,
         t2.user_full_name,
-        t2.user_uid,
+        t2.user_account_id,
         t3.master_value as designation_name,
         t2.user_email,
         t2.user_phone

@@ -104,7 +104,7 @@ class Leave_model extends CI_Model {
         t4.user_email as hr_email,
 
         t5.user_full_name,
-        t5.user_uid,
+        t5.user_account_id,
         t5.user_email,
         t8.user_email2,
         t5.user_phone,

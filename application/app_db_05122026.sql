@@ -640,7 +640,7 @@ CREATE TABLE `users` (
   `user_full_name` varchar(32) DEFAULT NULL,
   `user_role` int(2) DEFAULT NULL,
   `user_type` enum('S','U') DEFAULT 'U' COMMENT 'S=System Defined, U=User Defined Real User',
-  `user_uid` varchar(10) DEFAULT NULL,
+  `user_account_id` varchar(10) DEFAULT NULL,
   `user_phone` varchar(15) DEFAULT NULL,
   `user_created_on` timestamp NULL DEFAULT current_timestamp(),
   `user_reset_password_key` char(128) DEFAULT NULL,
