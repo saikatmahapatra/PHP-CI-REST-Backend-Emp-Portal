@@ -102,7 +102,7 @@ class Cms_model extends CI_Model
         return array('num_rows' => $num_rows, 'data_rows' => $result);
     }
 
-    function get_metaType_dropdown() {
+    function get_masterType_dropdown() {
         $result = [];
         $this->db->select('distinct(t1.master_type) as master_type');
         $query = $this->db->get('master_data as t1');
@@ -117,7 +117,7 @@ class Cms_model extends CI_Model
         return $result;
     }
 
-    function get_sitemeta($id = NULL, $limit = NULL, $offset = NULL, $metaType = NULL)
+    function get_masterData($id = NULL, $limit = NULL, $offset = NULL, $metaType = NULL)
     {
         $result = array();
         $this->db->select('t1.*');
@@ -138,7 +138,7 @@ class Cms_model extends CI_Model
         return array('num_rows' => $num_rows, 'data_rows' => $result);
     }
 
-    function metaExists($type, $val, $id=null) {
+    function masterDataExists($type, $val, $id=null) {
         $this->db->select('t1.id');
         $this->db->where('t1.master_type', $type);
         $this->db->where('t1.master_value', $val);

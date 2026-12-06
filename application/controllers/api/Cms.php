@@ -345,7 +345,7 @@ class Cms extends App_Controller
 
     function getMetaType_get()
     {
-        $this->responseData['data']['metaType'] = $this->cms_model->get_metaType_dropdown();
+        $this->responseData['data']['metaType'] = $this->cms_model->get_masterType_dropdown();
         $this->statusCode = REST_Controller::HTTP_OK;
         $this->response($this->responseData, $this->statusCode);
     }
@@ -356,8 +356,8 @@ class Cms extends App_Controller
         $perPage = isset($_GET['perPage']) ? $_GET['perPage'] : 30; // rows per page
         $currentPageIndex = isset($_GET['page']) ? $_GET['page'] : 0; // page number array index
         $offset = $currentPageIndex * $perPage;
-        $totalRecords = $this->cms_model->get_sitemeta(NULL, NULL, NULL, $master_data);
-        $result_array = $this->cms_model->get_sitemeta(NULL, $perPage, $offset, $master_data);
+        $totalRecords = $this->cms_model->get_masterData(NULL, NULL, NULL, $master_data);
+        $result_array = $this->cms_model->get_masterData(NULL, $perPage, $offset, $master_data);
         if (isset($result_array)) {
             if (sizeof($result_array['data_rows']) > 0) {
                 $result_array['num_rows'] = $totalRecords['num_rows'];
@@ -381,11 +381,11 @@ class Cms extends App_Controller
         ));
         $formAction = $this->post('action');
 
-        $masterDataExists = $this->cms_model->metaExists($this->post('masterType'), $this->post('masterValue'), NULL);
+        $masterDataExists = $this->cms_model->masterDataExists($this->post('masterType'), $this->post('masterValue'), NULL);
         if ($formAction === 'add' && !$masterDataExists) {
-            $metaType  = $this->post('masterType') == '-1' ? trim($this->post('newMasterType')) : $this->post('masterType');
+            $masterType  = $this->post('masterType') == '-1' ? trim($this->post('newMasterType')) : $this->post('masterType');
             $postdata = array(
-                'master_type' => $metaType,
+                'master_type' => $masterType,
                 'master_value' => trim($this->post('masterValue')),
                 'master_status' => $this->post('masterStatus'),
                 'master_code' => trim($this->post('masterCode')),
