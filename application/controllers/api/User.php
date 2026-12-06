@@ -132,8 +132,8 @@ class User extends App_Controller
                 $insert_id_pk = $this->user_model->insert($postdata);
 
                 if ($insert_id_pk) {
-                    // 2. Generate 8-digit number (e.g., id 1 -> 10000001)
-                    $user_uid = 10000000 + (int) $insert_id_pk;
+                    // 2. Generate 8-digit number
+                    $user_uid = $this->common_lib->generate_8_digit_uid($insert_id_pk);
 
                     // 3. Save user_number back to the newly created user row
                     // (Adjust method call if your user_model uses a custom update signature)
