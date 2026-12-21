@@ -130,7 +130,7 @@ class Cms_model extends CI_Model
         if ($limit) {
             $this->db->limit($limit, $offset);
         }
-        $this->db->order_by('t1.master_created_on');
+        $this->db->order_by('t1.master_created_on', 'desc');
         $query = $this->db->get('master_data as t1');
         //print_r($this->db->last_query()); die();
         $num_rows = $query->num_rows();
