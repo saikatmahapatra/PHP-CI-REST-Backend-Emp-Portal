@@ -628,7 +628,7 @@ class Leave extends App_Controller
 
     function getEmpLeaveBalance_get() {
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
         $perPage = isset($_GET['perPage']) ? $_GET['perPage'] : 30; // rows per page
         $currentPageIndex = isset($_GET['page']) ? $_GET['page'] : 0; // page number array index

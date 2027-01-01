@@ -12,7 +12,7 @@ class Task extends App_Controller
         parent::__construct();
         $this->isAuthorized();
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
         $this->load->model('project_model');
     }

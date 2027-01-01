@@ -61,7 +61,7 @@ class Cms extends App_Controller
         $pageName = $this->get('pageName') ? $this->get('pageName') : null;
         if ($pageName === 'managePosts') {
             $this->checkRolePermissions(array(
-                'adminAccess',
+                'superAdmin.default', 'admin.default'
             ));
         }
         $id = $this->get('id') ? $this->get('id') : null;
@@ -100,7 +100,7 @@ class Cms extends App_Controller
     function createPost_post()
     {
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
         $formAction = $this->post('action');
         $postdata = array(
@@ -132,7 +132,7 @@ class Cms extends App_Controller
     function updatePost_put()
     {
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
         $formAction = $this->put('action');
         $postdata = array(
@@ -165,7 +165,7 @@ class Cms extends App_Controller
     function deletePost_delete()
     {
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
         $id = $_REQUEST['id'] ? $_REQUEST['id'] : null;
         if ($id) {
@@ -230,7 +230,7 @@ class Cms extends App_Controller
     function addHoliday_post()
     {
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
         $formAction = $this->post('action');
         $date = $this->common_lib->convert_to_mysql($this->post('date'));
@@ -260,7 +260,7 @@ class Cms extends App_Controller
     function updateHoliday_put()
     {
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
         $formAction = $this->put('action');
         $date = $this->common_lib->convert_to_mysql($this->put('date'));
@@ -290,7 +290,7 @@ class Cms extends App_Controller
     function deleteHoliday_delete()
     {
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
         $id = $_REQUEST['id'] ? $_REQUEST['id'] : null;
         if ($id) {
@@ -377,7 +377,7 @@ class Cms extends App_Controller
     function addMasterData_post()
     {
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
         $formAction = $this->post('action');
 

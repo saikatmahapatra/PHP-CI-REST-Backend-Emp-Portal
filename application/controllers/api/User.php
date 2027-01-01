@@ -22,7 +22,7 @@ class User extends App_Controller
         $pageName = $this->get('pageName') ? $this->get('pageName') : NULL;
 
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
 
 
@@ -94,7 +94,7 @@ class User extends App_Controller
     {
         $this->isAuthorized();
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
         $validate = TRUE;
         if ($validate == TRUE) {
@@ -215,7 +215,7 @@ class User extends App_Controller
         $isAdmin = $pageName === 'viewEmpProfile' ? TRUE : FALSE;
         if ($pageName == 'viewEmpProfile') {
             $this->checkRolePermissions(array(
-                'adminAccess',
+                'superAdmin.default', 'admin.default'
             ));
             $userId = $this->get('id') ? $this->get('id') : NULL;
         } else {
@@ -357,7 +357,7 @@ class User extends App_Controller
     {
         $this->isAuthorized();
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
         if ($this->post('id')) {
             $designationId = $this->post('designation');
@@ -409,7 +409,7 @@ class User extends App_Controller
     {
         $this->isAuthorized();
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
 
         if ($this->post('id')) {
@@ -570,7 +570,7 @@ class User extends App_Controller
     {
         $this->isAuthorized();
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
         $userId = $this->post('userId') ? $this->post('userId') : null;
         if ($userId) {

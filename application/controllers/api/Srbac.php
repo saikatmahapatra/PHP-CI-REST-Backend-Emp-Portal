@@ -17,7 +17,7 @@ class Srbac extends App_Controller
     function getRoles_get()
     {
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
         $id = $this->get('id') ? $this->get('id') : null;
 
@@ -47,7 +47,7 @@ class Srbac extends App_Controller
     function getPermissions_get()
     {
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
         $id = $this->get('id') ? $this->get('id') : null;
 

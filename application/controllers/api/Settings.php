@@ -13,7 +13,7 @@ class Settings extends App_Controller
         $this->isAuthorized();
         $this->load->model('settings_model');
         $this->checkRolePermissions(array(
-            'adminAccess',
+            'superAdmin.default', 'admin.default'
         ));
     }
 
