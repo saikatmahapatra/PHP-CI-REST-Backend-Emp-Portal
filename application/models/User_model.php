@@ -161,68 +161,87 @@ class User_model extends CI_Model
 
     function authenticate_user($user_email, $user_password)
     {
-        $login_status = 'error';
-        $message = '';
-        $loggedin_data = array();
-        $auth_result = array('status' => $login_status, 'message' => $message, 'data' => $loggedin_data);
+        $auth_result = array(
+            'status'  => 'error',
+            'message' => '',
+            'data'    => array()
+        );
 
-        $this->db->select('
-        t1.id, 
+        $this->db->select("
+        t1.id,
         t1.user_email,
         t1.user_full_name,
         t1.user_role,
         t1.user_status,
-        t1.user_status,
+        t1.user_login_date_time,
         t2.role_code,
         t2.role_name,
         t2.is_system,
         t2.role_status,
-        t1.user_login_date_time
-        ');
-        $this->db->join('roles t2', 't1.user_role=t2.id');
+        GROUP_CONCAT(DISTINCT p.permission_code ORDER BY p.permission_code ASC SEPARATOR ',') AS role_permissions
+    ", FALSE); // FALSE prevents CI2 from mangling GROUP_CONCAT with backticks
+
+        $this->db->from('users as t1');
+        $this->db->join('roles as t2', 't1.user_role = t2.id', 'inner');
+        // LEFT JOIN ensures users with 0 permissions (e.g., USER role) can still log in
+        $this->db->join('role_permissions as rp', 'rp.role_id = t2.id AND t2.role_status = "Y"', 'left');
+        $this->db->join('permissions as p', 'p.id = rp.permission_id AND p.permission_status = "Y"', 'left');
+
         $this->db->where(array(
-            't1.user_email' => $user_email,
+            't1.user_email'    => $user_email,
             't1.user_password' => $user_password
         ));
-        $query = $this->db->get('users as t1');
-        if ($query->num_rows() > 0) {
-            $result = $query->result_array();
-            $row = $result[0];
-            if (isset($row) && ($row['user_status'] == 'N')) {
-                $login_status = 'error';
-                $message = 'Your account has been deactivated. Please contact to administrator.';
-                $auth_result = array('status' => $login_status, 'message' => $message, 'data' => $loggedin_data);
-                return $auth_result;
-            } else if (isset($row) && ($row['user_status'] == 'A')) {
-                $login_status = 'error';
-                $message = 'Your account has been deactivated permanently.';
-                $auth_result = array('status' => $login_status, 'message' => $message, 'data' => $loggedin_data);
-                return $auth_result;
-            } else {
-                $login_status = 'success';
-                $message = 'login_success';
-                $loggedin_data = array(
-                    'id' => $row['id'],
-                    'user_role' => $row['user_role'],
-                    'user_role_name' => $row['role_name'],
-                    'user_full_name' => $row['user_full_name'],
-                    'user_email' => $row['user_email'],
-                    'user_login_date_time' => $row['user_login_date_time']
-                );
-                $auth_result = array('status' => $login_status, 'message' => $message, 'data' => $loggedin_data);
-                // update login date time
-                $postdata = array('user_login_date_time' => date('Y-m-d H:i:s'));
-                $where = array('id' => $row['id']);
-                $this->update($postdata, $where);
-                return $auth_result;
-            }
-        } else {
-            $login_status = 'error';
-            $message = 'Incorrect username or password. Please try again.';
-            $auth_result = array('status' => $login_status, 'message' => $message, 'data' => $loggedin_data);
+        $this->db->group_by('t1.id');
+
+        $query = $this->db->get();
+
+        if ($query->num_rows() === 0) {
+            $auth_result['message'] = 'Incorrect username or password. Please try again.';
             return $auth_result;
         }
+
+        $row = $query->row_array();
+
+        if ($row['user_status'] == 'N') {
+            $auth_result['message'] = 'Your account has been deactivated. Please contact to administrator.';
+            return $auth_result;
+        }
+
+        if ($row['user_status'] == 'A') {
+            $auth_result['message'] = 'Your account has been deactivated permanently.';
+            return $auth_result;
+        }
+
+        // Convert comma-separated string into a clean PHP array
+        $role_permission = array();
+        if (! empty($row['role_permissions'])) {
+            $role_permission = explode(',', $row['role_permissions']);
+        }
+
+        $loggedin_data = array(
+            'id'                   => $row['id'],
+            'user_role'            => $row['user_role'],
+            'user_role_code'       => $row['role_code'],
+            'user_role_name'       => $row['role_name'],
+            'user_full_name'       => $row['user_full_name'],
+            'user_email'           => $row['user_email'],
+            'user_login_date_time' => $row['user_login_date_time'],
+            'rolePermission'       => $role_permission
+        );
+
+        // update login date time
+        $this->update(
+            array('user_login_date_time' => date('Y-m-d H:i:s')),
+            array('id' => $row['id'])
+        );
+
+        return array(
+            'status'  => 'success',
+            'message' => 'login_success',
+            'data'    => $loggedin_data
+        );
     }
+
 
     function check_is_email_registered($user_email)
     {
