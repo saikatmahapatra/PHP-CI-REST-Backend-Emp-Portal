@@ -105,7 +105,7 @@ class App_Controller extends REST_Controller
         $matchCount = 0;
         $result = false;
         $userRoleId = $this->getUserRoleId();
-        $arrUserPermissions = $this->user_model->get_user_permission($userRoleId);
+        $arrUserPermissions = $this->user_model->get_user_role_permission($userRoleId);
         if (isset($checkPermissions) && count($checkPermissions) > 0) {
             if (isset($arrUserPermissions) && count($arrUserPermissions) > 0) {
                 $matchCount = count(array_intersect($arrUserPermissions, $checkPermissions));

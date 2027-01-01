@@ -261,18 +261,31 @@ class User_model extends CI_Model
         }
     }
 
-    function get_user_permission($role_id)
+    function get_user_role_permission($role_id)
     {
-        $this->db->select('t1.id, t1.role_code, t1.role_permissions');
-        $this->db->where(array('t1.id' => $role_id));
-        $query = $this->db->get('roles as t1');
+        $this->db->select('p.permission_code');
+        $this->db->from('role_permissions as rp');
+        $this->db->join('roles as r', 'r.id = rp.role_id', 'inner');
+        $this->db->join('permissions as p', 'p.id = rp.permission_id', 'inner');
+        $this->db->where(array(
+            'rp.role_id'          => (int) $role_id,
+            'r.role_status'       => 'Y',
+            'p.permission_status' => 'Y'
+        ));
+
+        $query  = $this->db->get();
         $result = $query->result_array();
+
         $main_res = array();
-        if (isset($result) && sizeof($result) > 0 &&  strlen($result[0]['role_permissions']) > 0) {
-            $main_res = explode(',', $result[0]['role_permissions']);
+        if (! empty($result)) {
+            foreach ($result as $row) {
+                $main_res[] = $row['permission_code'];
+            }
         }
+
         return $main_res;
     }
+
 
     function get_user_address($id = NULL, $user_id, $address_type)
     {
